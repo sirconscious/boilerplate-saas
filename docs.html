@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>boilerplate-saas — Documentation</title>
+<meta name="description" content="Documentation for the boilerplate-saas Next.js starter kit — Clerk, Prisma, Neon, Stripe, shadcn/ui.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+:root{
+  --graphite:#18181B;
+  --graphite-2:#1F1F23;
+  --graphite-3:#27272A;
+  --warm-white:#FAFAFA;
+  --paper:#FFFFFF;
+  --slate:#71717A;
+  --slate-light:#A1A1AA;
+  --slate-dark:#52525B;
+  --indigo:#6D5EF5;
+  --indigo-hover:#5A4DD6;
+  --signal:#3ECF8E;
+  --border:#E4E4E7;
+  --border-dark:#27272A;
+  --border-darker:#3F3F46;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+body{font-family:var(--sans);background:var(--warm-white);color:var(--graphite);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit;text-decoration:none}
+code{font-family:var(--mono);font-size:.88em;background:var(--warm-white);padding:1px 5px;border:1px solid var(--border);color:var(--graphite);border-radius:2px}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:100;background:rgba(250,250,250,.9);border-bottom:1px solid var(--border);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px)}
+.nav-inner{display:flex;align-items:center;height:56px;gap:16px;padding:0 20px;max-width:1440px;margin:0 auto}
+.sidebar-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;color:var(--slate);font-size:18px;font-family:var(--mono);line-height:1}
+.sidebar-toggle:hover{color:var(--graphite)}
+.wordmark{font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.wordmark-logo{height:22px;width:auto;display:block}
+.search-box{display:flex;align-items:center;gap:8px;flex:1;max-width:360px;margin:0 12px}
+.search-box .prompt{font-family:var(--mono);font-size:13px;color:var(--indigo);flex-shrink:0}
+.search-box input{width:100%;border:none;background:transparent;font-family:var(--mono);font-size:13px;color:var(--graphite);outline:none;padding:4px 0}
+.search-box input::placeholder{color:var(--slate);opacity:.7}
+.nav-links{display:flex;align-items:center;gap:20px;margin-left:auto}
+.nav-links a{font-family:var(--mono);font-size:13px;color:var(--slate);transition:color .15s}
+.nav-links a:hover{color:var(--graphite)}
+
+/* Buttons */
+.btn{font-family:var(--mono);font-size:13px;font-weight:500;padding:9px 15px;border:1px solid transparent;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:8px;letter-spacing:-.01em;border-radius:3px;text-decoration:none}
+.btn-primary{background:var(--indigo);color:#fff}
+.btn-primary:hover{background:var(--indigo-hover)}
+.btn-secondary{background:transparent;color:var(--graphite);border-color:var(--border)}
+.btn-secondary:hover{border-color:var(--graphite)}
+
+/* Badge */
+.oss-badge{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--border);font-family:var(--mono);font-size:12px;border-radius:3px;background:var(--paper)}
+.oss-badge .label{color:var(--slate)}
+.oss-badge .value{color:var(--graphite);font-weight:500}
+
+/* Terminal / Code panels */
+.code-block{background:var(--graphite);border:1px solid var(--graphite);font-family:var(--mono);font-size:13px;line-height:1.75;overflow:hidden;border-radius:4px;margin:20px 0}
+.code-block-header{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--graphite-2);border-bottom:1px solid var(--graphite-3)}
+.code-block-dots{display:flex;gap:6px}
+.code-block-dots span{width:8px;height:8px;border-radius:50%;background:var(--border-darker)}
+.code-block-label{font-size:11px;color:var(--slate);font-family:var(--mono);text-transform:uppercase;letter-spacing:.03em}
+.copy-btn{margin-left:auto;background:none;border:1px solid var(--border-darker);color:var(--slate-light);font-family:var(--mono);font-size:11px;padding:4px 10px;cursor:pointer;border-radius:3px;transition:all .15s;letter-spacing:.01em}
+.copy-btn:hover{border-color:var(--slate);color:var(--warm-white)}
+.copy-btn.copied{border-color:var(--signal);color:var(--signal)}
+.code-block-body{padding:18px 22px;overflow-x:auto}
+.code-block-body pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.8;color:var(--slate-light);white-space:pre;tab-size:2}
+.code-block-body code{background:none;border:none;padding:0;color:inherit;font-size:inherit;border-radius:0}
+.code-block-body .prompt{color:var(--indigo)}
+
+/* Docs layout */
+.docs-layout{display:flex;max-width:1440px;margin:0 auto;padding:0;min-height:calc(100vh - 56px)}
+.sidebar{width:240px;flex-shrink:0;border-right:1px solid var(--border);padding:24px 0;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;background:var(--warm-white)}
+.sidebar-nav{display:flex;flex-direction:column;gap:2px;padding:0 12px}
+.sidebar-group{margin-bottom:4px}
+.sidebar-group-title{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--slate);padding:10px 12px 6px;font-weight:500}
+.sidebar-link{display:block;font-family:var(--mono);font-size:13px;color:var(--slate);padding:7px 12px;border-radius:3px;transition:all .15s;text-decoration:none;line-height:1.4}
+.sidebar-link:hover{color:var(--graphite);background:rgba(0,0,0,.03)}
+.sidebar-link.active{color:var(--indigo);background:rgba(109,94,245,.06);font-weight:500}
+.sidebar-link.indent{padding-left:28px;font-size:12px}
+.sidebar-search-empty{display:none;font-family:var(--mono);font-size:12px;color:var(--slate);padding:20px 12px;text-align:center}
+.sidebar-search-empty.visible{display:block}
+
+/* Main content */
+.content{flex:1;min-width:0;padding:40px 48px 64px;max-width:860px}
+.content-page{display:none}
+.content-page.active{display:block}
+.prose h2{font-family:var(--mono);font-weight:700;font-size:clamp(22px,2.2vw,28px);line-height:1.2;letter-spacing:-.025em;margin:0 0 8px;padding-top:8px}
+.prose h3{font-family:var(--mono);font-weight:700;font-size:16px;line-height:1.3;letter-spacing:-.01em;margin:36px 0 12px}
+.prose p{font-size:15px;color:var(--slate-dark);line-height:1.7;margin:0 0 16px;max-width:680px}
+.prose p strong{color:var(--graphite);font-weight:600}
+.prose p code{font-size:.88em}
+.prose ul, .prose ol{font-size:15px;color:var(--slate-dark);line-height:1.7;margin:0 0 20px;padding-left:24px;max-width:680px}
+.prose li{margin-bottom:6px}
+.prose li strong{color:var(--graphite)}
+.prose a{color:var(--indigo);text-decoration:underline;text-underline-offset:3px;transition:color .15s}
+.prose a:hover{color:var(--indigo-hover)}
+.prose hr{border:none;border-top:1px solid var(--border);margin:36px 0}
+
+/* Table */
+.prose table{width:100%;border-collapse:collapse;font-size:14px;margin:20px 0;max-width:680px}
+.prose th{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--slate);text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);font-weight:500}
+.prose td{padding:12px 14px;border-bottom:1px solid var(--border);color:var(--slate-dark);line-height:1.5;vertical-align:top}
+.prose td:first-child{font-family:var(--mono);font-size:13px;color:var(--graphite);white-space:nowrap}
+.prose .note{font-family:var(--mono);font-size:13px;color:var(--slate);background:var(--paper);border:1px solid var(--border);padding:14px 18px;border-radius:3px;margin:20px 0;line-height:1.6;max-width:680px}
+.prose .note strong{color:var(--graphite)}
+
+/* What's included list */
+.feature-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0;max-width:680px}
+.feature-checklist-item{font-family:var(--mono);font-size:13px;color:var(--slate-dark);padding:10px 14px;border:1px solid var(--border);background:var(--paper);border-radius:3px;display:flex;align-items:center;gap:10px;line-height:1.4}
+.feature-checklist-item .check{color:var(--signal);flex-shrink:0;font-weight:500}
+
+/* Mini-TOC */
+.toc{width:200px;flex-shrink:0;border-left:1px solid var(--border);padding:32px 20px;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto}
+.toc-title{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--slate);margin-bottom:16px;font-weight:500}
+.toc-list{list-style:none;padding:0;margin:0}
+.toc-item{margin-bottom:2px}
+.toc-link{display:block;font-family:var(--mono);font-size:12px;color:var(--slate);padding:5px 0;text-decoration:none;transition:color .15s;line-height:1.4;border-left:2px solid transparent;padding-left:12px}
+.toc-link:hover{color:var(--graphite)}
+.toc-link.active{color:var(--indigo);border-left-color:var(--indigo)}
+
+/* FAQ */
+.faq-list{max-width:680px;margin:20px 0;padding:0;list-style:none}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-item:first-child{border-top:1px solid var(--border)}
+.faq-question{width:100%;text-align:left;background:none;border:none;padding:18px 0;font-family:var(--mono);font-size:14px;font-weight:500;color:var(--graphite);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;letter-spacing:-.01em;transition:color .15s}
+.faq-question:hover{color:var(--indigo)}
+.faq-toggle{flex-shrink:0;font-family:var(--mono);font-size:18px;color:var(--slate);width:20px;text-align:center;font-weight:400}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-answer-inner{padding:0 36px 20px 0;color:var(--slate-dark);font-size:14px;line-height:1.6;max-width:640px}
+.faq-answer-inner code{font-size:12px;word-break:break-all}
+.faq-item.open .faq-answer{max-height:800px}
+.faq-item.open .faq-toggle{color:var(--indigo)}
+
+/* Page title area */
+.page-eyebrow{font-family:var(--mono);font-size:11px;color:var(--slate);letter-spacing:.02em;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.page-eyebrow .dot{width:5px;height:5px;background:var(--indigo);border-radius:50%;display:inline-block}
+
+/* Sidebar overlay for mobile */
+.sidebar-overlay{display:none}
+
+/* Inline code in prose */
+.prose code{font-size:.85em;background:var(--warm-white);padding:1px 5px;border:1px solid var(--border);color:var(--graphite);border-radius:2px}
+.prose .code-block code{background:none;border:none;padding:0;color:inherit;font-size:inherit;border-radius:0}
+
+/* Responsive */
+@media(max-width:1024px){
+  .toc{display:none}
+  .content{max-width:100%;padding:32px 28px 48px}
+}
+@media(max-width:960px){
+  .sidebar{position:fixed;top:56px;left:0;bottom:0;z-index:90;transform:translateX(-100%);transition:transform .25s ease;border-right:1px solid var(--border);box-shadow:4px 0 20px rgba(0,0,0,.08)}
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-overlay{display:none;position:fixed;inset:0;z-index:89;background:rgba(0,0,0,.2)}
+  .sidebar-overlay.visible{display:block}
+  .sidebar-toggle{display:block}
+  .content{max-width:100%;padding:28px 20px 48px}
+  .search-box{max-width:200px}
+}
+@media(max-width:600px){
+  .nav-inner{height:52px;padding:0 12px;gap:10px}
+  .search-box{max-width:140px}
+  .search-box input{font-size:12px}
+  .content{padding:20px 16px 40px}
+  .code-block-body{padding:14px 16px;font-size:12px}
+  .code-block-body pre{font-size:12px}
+  .prose h2{font-size:20px}
+  .prose p{font-size:14px}
+  .feature-checklist{grid-template-columns:1fr}
+  .nav-links{gap:12px}
+  .nav-links a{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+@media(pointer:coarse){
+  .sidebar-link:hover{background:transparent;color:var(--slate)}
+  .toc-link:hover{color:var(--slate)}
+  .copy-btn:hover{border-color:var(--border-darker);color:var(--slate-light)}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+    <a href="index.html" class="wordmark"><img src="logo.png" alt="" class="wordmark-logo">boilerplate-saas</a>
+    <div class="search-box">
+      <span class="prompt">$</span>
+      <input type="text" id="searchInput" placeholder="search docs..." autocomplete="off">
+    </div>
+    <div class="nav-links">
+      <a href="index.html">home</a>
+      <a href="https://github.com/sirconscious/starter-kit" target="_blank">github</a>
+    </div>
+  </div>
+</nav>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="docs-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar-nav" id="sidebarNav">
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Getting Started</div>
+        <a href="#installation" class="sidebar-link indent active" data-page="installation">Installation</a>
+        <a href="#environment" class="sidebar-link indent" data-page="environment">Environment Variables</a>
+      </div>
+  <a href="#auth" class="sidebar-link" data-page="auth">Authentication (Clerk)</a>
+  <a href="#organizations" class="sidebar-link" data-page="organizations">Organizations (Multi-tenancy)</a>
+  <a href="#database" class="sidebar-link" data-page="database">Database (Prisma + Neon)</a>
+  <a href="#ui" class="sidebar-link" data-page="ui">UI (shadcn/ui + Tailwind)</a>
+  <a href="#i18n" class="sidebar-link" data-page="i18n">Internationalization</a>
+  <a href="#deployment" class="sidebar-link" data-page="deployment">Deployment</a>
+      <a href="#faq" class="sidebar-link" data-page="faq">FAQ / Troubleshooting</a>
+    </nav>
+    <div class="sidebar-search-empty" id="searchEmpty">No results found</div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- Installation -->
+    <div id="page-installation" class="content-page active">
+      <div class="prose">
+        <div class="page-eyebrow"><span class="dot"></span> Getting Started</div>
+        <h2>Installation</h2>
+
+        <h3>Prerequisites</h3>
+        <p>Before you begin, make sure you have:</p>
+        <ul>
+          <li><strong>Node.js &gt;= 20</strong> (Vercel runs 20.x in production)</li>
+          <li>A <strong>Clerk</strong> account — free tier, API keys for dev and prod</li>
+          <li>A <strong>Neon Postgres</strong> database — free tier, pooled connection string</li>
+          <li>A <strong>Stripe</strong> account — test mode keys for payments</li>
+          <li>A <strong>Resend</strong> API key — for transactional email</li>
+        </ul>
+
+        <h3>Clone the starter</h3>
+        <p>One command pulls the entire boilerplate with a clean git history:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">terminal</span>
+            <button class="copy-btn" data-copy="npx create-next-app@latest my-app --example https://github.com/sirconscious/starter-kit">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span class="prompt">$</span> npx create-next-app@latest my-app \
+  --example https://github.com/sirconscious/starter-kit</pre>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">terminal</span>
+            <button class="copy-btn" data-copy="cd my-app\nnpm install">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span class="prompt">$</span> cd my-app
+<span class="prompt">$</span> npm install</pre>
+          </div>
+        </div>
+
+        <h3>Set environment variables</h3>
+        <p>Copy <code>.env.example</code> to <code>.env.local</code> and fill in your keys:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">terminal</span>
+            <button class="copy-btn" data-copy="cp .env.example .env.local">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span class="prompt">$</span> cp .env.example .env.local</pre>
+          </div>
+        </div>
+
+        <p>See the <a href="#environment" class="page-link" data-page="environment">Environment Variables</a> page for where to find each value.</p>
+
+        <h3>Run the dev server</h3>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">terminal</span>
+            <button class="copy-btn" data-copy="npm run dev">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span class="prompt">$</span> npm run dev</pre>
+          </div>
+        </div>
+
+        <p>Open <code>http://localhost:3000</code>. You should see the app with sign-in, sign-up, and user profile pages already wired.</p>
+
+        <h3>What's included</h3>
+        <div class="feature-checklist">
+          <div class="feature-checklist-item"><span class="check">✓</span> Auth — Clerk pre-wired</div>
+          <div class="feature-checklist-item"><span class="check">✓</span> Database — Prisma + Neon</div>
+          <div class="feature-checklist-item"><span class="check">✓</span> Payments — Stripe checkout + webhooks</div>
+          <div class="feature-checklist-item"><span class="check">✓</span> UI — shadcn/ui + Tailwind, dark mode</div>
+          <div class="feature-checklist-item"><span class="check">✓</span> Email — Resend + React templates</div>
+          <div class="feature-checklist-item"><span class="check">✓</span> Types — Zod shared client/server</div>
+          <div class="feature-checklist-item"><span class="check">✓</span> Tests — Playwright e2e + Vitest</div>
+          <div class="feature-checklist-item"><span class="check">✓</span> Deploy — Vercel-ready, migrations on build</div>
+        </div>
+
+        <hr>
+
+        <p>Next: <a href="#environment" class="page-link" data-page="environment">Set up your environment variables →</a></p>
+      </div>
+    </div>
+
+    <!-- Environment Variables -->
+    <div id="page-environment" class="content-page">
+      <div class="prose">
+        <div class="page-eyebrow"><span class="dot"></span> Getting Started</div>
+        <h2>Environment Variables</h2>
+        <p>The starter requires four environment variables. They are all documented in <code>.env.example</code> in the repo root.</p>
+
+        <h3>Required variables</h3>
+        <table>
+          <thead>
+            <tr><th>Variable</th><th>Required</th><th>Where to find it</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY</td>
+              <td>Yes</td>
+              <td>Clerk Dashboard → API Keys</td>
+            </tr>
+            <tr>
+              <td>CLERK_SECRET_KEY</td>
+              <td>Yes</td>
+              <td>Clerk Dashboard → API Keys</td>
+            </tr>
+            <tr>
+              <td>DATABASE_URL</td>
+              <td>Yes</td>
+              <td>Neon Dashboard → Connection Details (pooled)</td>
+            </tr>
+            <tr>
+              <td>DIRECT_URL</td>
+              <td>Yes</td>
+              <td>Neon Dashboard → Connection Details (direct)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Pooled vs direct connection</h3>
+        <p><strong>DATABASE_URL</strong> uses the pooled Neon connection string (hostname includes <code>-pooler</code>). This is what your app uses at runtime — Prisma routes queries through Neon's PgBouncer-compatible pooler to prevent connection exhaustion on serverless functions.</p>
+        <p><strong>DIRECT_URL</strong> is the direct (non-pooled) connection string. Prisma CLI needs this for schema operations (<code>prisma migrate</code>, <code>prisma db push</code>) that don't work through the pooler.</p>
+
+        <div class="note"><strong>Note:</strong> Both URLs point to the same database. The only difference is whether the connection goes through the pooler or not. Set both correctly — missing DIRECT_URL will break migrations.</div>
+
+        <h3>Full reference</h3>
+        <p>For detailed setup guides, refer to the official documentation:</p>
+        <ul>
+          <li><a href="https://clerk.com/docs/quickstarts/nextjs" target="_blank">Clerk Quickstart</a> — get your API keys</li>
+          <li><a href="https://neon.com/docs/guides/prisma" target="_blank">Neon Prisma Guide</a> — create a database and get your connection strings</li>
+        </ul>
+
+        <h3>Optional keys</h3>
+        <p>The starter also uses Stripe and Resend, but their keys are only required if you're using payments or email. Add them when needed:</p>
+        <ul>
+          <li><code>STRIPE_SECRET_KEY</code> — Stripe Dashboard</li>
+          <li><code>STRIPE_WEBHOOK_SECRET</code> — Stripe CLI or Dashboard</li>
+          <li><code>RESEND_API_KEY</code> — Resend Dashboard</li>
+        </ul>
+
+        <hr>
+
+        <p>Next: <a href="#auth" class="page-link" data-page="auth">Authentication with Clerk →</a></p>
+      </div>
+    </div>
+
+    <!-- Authentication (Clerk) -->
+    <div id="page-auth" class="content-page">
+      <div class="prose">
+        <div class="page-eyebrow"><span class="dot"></span> Authentication (Clerk)</div>
+        <h2>Authentication (Clerk)</h2>
+        <p>Clerk is pre-configured in the starter. The pages, middleware, and components are already wired — here's how the setup works and how to customize it.</p>
+
+        <h3>ClerkProvider</h3>
+        <p>The app is wrapped in <code>ClerkProvider</code> in <code>src/app/layout.tsx</code>. This makes auth state available everywhere:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">src/app/layout.tsx</span>
+            <button class="copy-btn" data-copy="import { ClerkProvider } from '@clerk/nextjs'\n\nexport default function RootLayout({ children }) {\n  return (\n    <ClerkProvider>\n      <html lang=\"en\">\n        <body>{children}</body>\n      </html>\n    </ClerkProvider>\n  )\n}">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span style="color:var(--indigo)">import</span> { ClerkProvider } <span style="color:var(--indigo)">from</span> <span style="color:#E4E4E7">'@clerk/nextjs'</span>
+
+<span style="color:var(--indigo)">export default function</span> RootLayout({ children }) {
+  <span style="color:var(--indigo)">return</span> (
+    <span style="color:var(--slate-light)">&lt;</span>ClerkProvider<span style="color:var(--slate-light)">&gt;</span>
+      <span style="color:var(--slate-light)">&lt;</span>html lang=<span style="color:#E4E4E7">"en"</span><span style="color:var(--slate-light)">&gt;</span>
+        <span style="color:var(--slate-light)">&lt;</span>body<span style="color:var(--slate-light)">&gt;</span>{children}<span style="color:var(--slate-light)">&lt;/</span>body<span style="color:var(--slate-light)">&gt;</span>
+      <span style="color:var(--slate-light)">&lt;/</span>html<span style="color:var(--slate-light)">&gt;</span>
+    <span style="color:var(--slate-light)">&lt;/</span>ClerkProvider<span style="color:var(--slate-light)">&gt;</span>
+  )
+}</pre>
+          </div>
+        </div>
+
+        <h3>Middleware</h3>
+        <p>Route protection is configured in <code>src/middleware.ts</code> using <code>clerkMiddleware()</code>:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">src/middleware.ts</span>
+            <button class="copy-btn" data-copy="import { clerkMiddleware } from '@clerk/nextjs/server'\n\nexport default clerkMiddleware()\n\nexport const config = {\n  matcher: [\n    '/((?!_next|static|favicon.ico).*)',\n  ],\n}">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span style="color:var(--indigo)">import</span> { clerkMiddleware } <span style="color:var(--indigo)">from</span> <span style="color:#E4E4E7">'@clerk/nextjs/server'</span>
+
+<span style="color:var(--indigo)">export default</span> clerkMiddleware()
+
+<span style="color:var(--indigo)">export const</span> config = {
+  matcher: [
+    <span style="color:#E4E4E7">'/((?!_next|static|favicon.ico).*)'</span>,
+  ],
+}</pre>
+          </div>
+        </div>
+
+        <p>To protect a specific route, use <code>auth().protect()</code> in your page or route handler:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">src/app/dashboard/page.tsx</span>
+            <button class="copy-btn" data-copy="import { auth } from '@clerk/nextjs/server'\n\nexport default function DashboardPage() {\n  const { userId } = auth()\n  \n  if (!userId) {\n    return <div>Please sign in</div>\n  }\n  \n  return <div>Dashboard content</div>\n}">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span style="color:var(--indigo)">import</span> { auth } <span style="color:var(--indigo)">from</span> <span style="color:#E4E4E7">'@clerk/nextjs/server'</span>
+
+<span style="color:var(--indigo)">export default function</span> DashboardPage() {
+  <span style="color:var(--indigo)">const</span> { userId } = auth()
+
+  <span style="color:var(--indigo)">if</span> (!userId) {
+    <span style="color:var(--indigo)">return</span> <span style="color:var(--slate-light)">&lt;</span>div<span style="color:var(--slate-light)">&gt;</span>Please sign in<span style="color:var(--slate-light)">&lt;/</span>div<span style="color:var(--slate-light)">&gt;</span>
+  }
+
+  <span style="color:var(--indigo)">return</span> <span style="color:var(--slate-light)">&lt;</span>div<span style="color:var(--slate-light)">&gt;</span>Dashboard content<span style="color:var(--slate-light)">&lt;/</span>div<span style="color:var(--slate-light)">&gt;</span>
+}</pre>
+          </div>
+        </div>
+
+        <h3>Auth components</h3>
+        <p>Pre-built components for sign-in, sign-up, and user management are already set up in the starter:</p>
+        <ul>
+          <li><code>SignInButton</code> — renders a sign-in button that opens a modal</li>
+          <li><code>SignUpButton</code> — renders a sign-up button that opens a modal</li>
+          <li><code>UserButton</code> — renders the user menu (avatar, profile, sign-out)</li>
+          <li><code>SignOutButton</code> — renders a sign-out button</li>
+        </ul>
+
+        <h3>Organizations &amp; Billing</h3>
+        <p>The starter includes Clerk Organizations for multi-tenant apps and Clerk Billing for subscriptions. Use <code>OrganizationSwitcher</code> for org switching and <code>PricingTable</code> for plan management.</p>
+        <p>The auth boundary lives in <code>src/lib/auth/</code> — replace those exports if you want to switch to a different provider.</p>
+
+        <h3>Full reference</h3>
+        <p>→ <a href="https://clerk.com/docs/quickstarts/nextjs" target="_blank">Clerk Next.js Documentation</a></p>
+
+        <hr>
+
+        <p>Next: <a href="#organizations" class="page-link" data-page="organizations">Organizations (Multi-tenancy) →</a></p>
+      </div>
+    </div>
+
+    <!-- Organizations (Multi-tenancy) -->
+    <div id="page-organizations" class="content-page">
+      <div class="prose">
+        <div class="page-eyebrow"><span class="dot"></span> Multi-tenancy</div>
+        <h2>Organizations (Multi-tenancy)</h2>
+        <p>Clerk Organizations provides built-in multi-tenancy — create organizations, invite members, assign roles, and scope data per org. Every resource is tagged with an <code>orgId</code>, and every query filters by it.</p>
+
+        <h3>Enable Organizations in the Dashboard</h3>
+        <p>Before you can use organizations, you must enable them in the Clerk Dashboard. This is a manual step — it can't be done from code:</p>
+        <ol>
+          <li>Go to <strong>Clerk Dashboard</strong> → your application → <strong>Organizations</strong></li>
+          <li>Toggle <strong>"Enable Organizations"</strong> on</li>
+          <li>Configure settings (max members, admin roles, domain-based joining, etc.)</li>
+        </ol>
+
+        <h3>Add OrganizationSwitcher to the nav</h3>
+        <p>Add the <code>OrganizationSwitcher</code> component to your app's navigation so users can create, switch between, and manage organizations:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">src/components/org-switcher.tsx</span>
+            <button class="copy-btn" data-copy="import { OrganizationSwitcher } from '@clerk/nextjs'\n\nexport default function OrgSwitcher() {\n  return (\n    <OrganizationSwitcher\n      afterCreateOrganizationUrl=\"/dashboard\"\n      afterLeaveOrganizationUrl=\"/\"\n    />\n  )\n}">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span style="color:var(--indigo)">import</span> { OrganizationSwitcher } <span style="color:var(--indigo)">from</span> <span style="color:#E4E4E7">'@clerk/nextjs'</span>
+
+<span style="color:var(--indigo)">export default function</span> OrgSwitcher() {
+  <span style="color:var(--indigo)">return</span> (
+    <span style="color:var(--slate-light)">&lt;</span>OrganizationSwitcher
+      afterCreateOrganizationUrl<span style="color:var(--slate-light)">=</span><span style="color:#E4E4E7">&quot;/dashboard&quot;</span>
+      afterLeaveOrganizationUrl<span style="color:var(--slate-light)">=</span><span style="color:#E4E4E7">&quot;/&quot;</span>
+    <span style="color:var(--slate-light)">/&gt;</span>
+  )
+}</pre>
+          </div>
+        </div>
+
+        <p>Then add it to your layout or header component:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">src/app/layout.tsx</span>
+            <button class="copy-btn" data-copy="import OrgSwitcher from '@/components/org-switcher'\n\nexport default function Layout({ children }) {\n  return (\n    <html>\n      <body>\n        <header>\n          <OrgSwitcher />\n          <UserButton />\n        </header>\n        {children}\n      </body>\n    </html>\n  )\n}">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span style="color:var(--indigo)">import</span> OrgSwitcher <span style="color:var(--indigo)">from</span> <span style="color:#E4E4E7">'@/components/org-switcher'</span>
+
+<span style="color:var(--indigo)">export default function</span> Layout({ children }) {
+  <span style="color:var(--indigo)">return</span> (
+    <span style="color:var(--slate-light)">&lt;</span>html<span style="color:var(--slate-light)">&gt;</span>
+      <span style="color:var(--slate-light)">&lt;</span>body<span style="color:var(--slate-light)">&gt;</span>
+        <span style="color:var(--slate-light)">&lt;</span>header<span style="color:var(--slate-light)">&gt;</span>
+          <span style="color:var(--slate-light)">&lt;</span>OrgSwitcher <span style="color:var(--slate-light)">/&gt;</span>
+          <span style="color:var(--slate-light)">&lt;</span>UserButton <span style="color:var(--slate-light)">/&gt;</span>
+        <span style="color:var(--slate-light)">&lt;/</span>header<span style="color:var(--slate-light)">&gt;</span>
+        {children}
+      <span style="color:var(--slate-light)">&lt;/</span>body<span style="color:var(--slate-light)">&gt;</span>
+    <span style="color:var(--slate-light)">&lt;/</span>html<span style="color:var(--slate-light)">&gt;</span>
+  )
+}</pre>
+          </div>
+        </div>
+
+        <h3>Org-scoped database queries</h3>
+        <p>Every tenant-owned model in your Prisma schema needs an <code>orgId</code> column:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">prisma/schema.prisma</span>
+            <button class="copy-btn" data-copy="model Project {\n  id     String @id @default(cuid())\n  orgId  String\n  name   String\n\n  @@index([orgId])\n}">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span style="color:var(--indigo)">model</span> Project {
+  id     String <span style="color:var(--indigo)">@id</span> <span style="color:var(--indigo)">@default</span>(cuid())
+  orgId  String
+  name   String
+
+  <span style="color:var(--indigo)">@@index</span>([orgId])
+}</pre>
+          </div>
+        </div>
+
+        <p>In your API routes and server actions, read <code>orgId</code> and <code>orgRole</code> from <code>auth()</code> and scope every query:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">src/app/api/projects/route.ts</span>
+            <button class="copy-btn" data-copy="import { auth } from '@clerk/nextjs/server'\nimport prisma from '@/lib/prisma'\n\nexport async function GET() {\n  const { orgId } = auth()\n\n  if (!orgId) {\n    return Response.json({ error: 'No organization selected' }, { status: 400 })\n  }\n\n  const projects = await prisma.project.findMany({\n    where: { orgId }\n  })\n\n  return Response.json(projects)\n}">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span style="color:var(--indigo)">import</span> { auth } <span style="color:var(--indigo)">from</span> <span style="color:#E4E4E7">'@clerk/nextjs/server'</span>
+<span style="color:var(--indigo)">import</span> prisma <span style="color:var(--indigo)">from</span> <span style="color:#E4E4E7">'@/lib/prisma'</span>
+
+<span style="color:var(--indigo)">export async function</span> GET() {
+  <span style="color:var(--indigo)">const</span> { orgId } = auth()
+
+  <span style="color:var(--indigo)">if</span> (!orgId) {
+    <span style="color:var(--indigo)">return</span> Response.json({ error: <span style="color:#E4E4E7">'No organization selected'</span> }, { status: 400 })
+  }
+
+  <span style="color:var(--indigo)">const</span> projects = <span style="color:var(--indigo)">await</span> prisma.project.findMany({
+    where: { orgId }
+  })
+
+  <span style="color:var(--indigo)">return</span> Response.json(projects)
+}</pre>
+          </div>
+        </div>
+
+        <h3>Role-based access</h3>
+        <p>Check <code>orgRole</code> for fine-grained authorization within an organization:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">src/app/dashboard/admin/page.tsx</span>
+            <button class="copy-btn" data-copy="import { auth } from '@clerk/nextjs/server'\n\nexport default function AdminPage() {\n  const { orgRole } = auth()\n\n  if (orgRole !== 'org:admin') {\n    return <div>Access denied. Admin only.</div>\n  }\n\n  return <div>Admin dashboard</div>\n}">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span style="color:var(--indigo)">import</span> { auth } <span style="color:var(--indigo)">from</span> <span style="color:#E4E4E7">'@clerk/nextjs/server'</span>
+
+<span style="color:var(--indigo)">export default function</span> AdminPage() {
+  <span style="color:var(--indigo)">const</span> { orgRole } = auth()
+
+  <span style="color:var(--indigo)">if</span> (orgRole !== <span style="color:#E4E4E7">'org:admin'</span>) {
+    <span style="color:var(--indigo)">return</span> <span style="color:var(--slate-light)">&lt;</span>div<span style="color:var(--slate-light)">&gt;</span>Access denied. Admin only.<span style="color:var(--slate-light)">&lt;/</span>div<span style="color:var(--slate-light)">&gt;</span>
+  }
+
+  <span style="color:var(--indigo)">return</span> <span style="color:var(--slate-light)">&lt;</span>div<span style="color:var(--slate-light)">&gt;</span>Admin dashboard<span style="color:var(--slate-light)">&lt;/</span>div<span style="color:var(--slate-light)">&gt;</span>
+}</pre>
+          </div>
+        </div>
+
+        <h3>The pattern</h3>
+        <p>Tag every resource with <code>orgId</code>, filter by <code>orgId</code> on every read. Keep this consistent everywhere — don't introduce a second pattern.</p>
+
+        <h3>Full reference</h3>
+        <ul>
+          <li><a href="https://clerk.com/docs/organizations/overview" target="_blank">Clerk Organizations Documentation</a></li>
+        </ul>
+
+        <hr>
+
+        <p>Next: <a href="#database" class="page-link" data-page="database">Database with Prisma + Neon →</a></p>
+      </div>
+    </div>
+
+    <!-- Database (Prisma + Neon) -->
+    <div id="page-database" class="content-page">
+      <div class="prose">
+        <div class="page-eyebrow"><span class="dot"></span> Database (Prisma + Neon)</div>
+        <h2>Database (Prisma + Neon)</h2>
+        <p>The starter uses <strong>Prisma</strong> as the ORM and <strong>Neon</strong> as the Postgres provider. The schema is pre-defined and ready to migrate.</p>
+
+        <h3>Schema</h3>
+        <p>The default schema in <code>prisma/schema.prisma</code> includes three models:</p>
+        <ul>
+          <li><strong>User</strong> — maps to Clerk users, stores email, name, and image</li>
+          <li><strong>Account</strong> — links users to their Stripe customer account</li>
+          <li><strong>Subscription</strong> — tracks subscription status and plan details</li>
+        </ul>
+
+        <h3>Running migrations</h3>
+        <p>Once your <code>DATABASE_URL</code> and <code>DIRECT_URL</code> are set in <code>.env</code>:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">terminal</span>
+            <button class="copy-btn" data-copy="npx prisma migrate dev --name init">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span class="prompt">$</span> npx prisma migrate dev --name init</pre>
+          </div>
+        </div>
+
+        <p>This creates the tables in your Neon database and generates the Prisma Client.</p>
+
+        <h3>Prisma Client with Neon adapter</h3>
+        <p>The client is instantiated in <code>src/lib/prisma.ts</code> using the Neon driver adapter for edge/serverless compatibility:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">src/lib/prisma.ts</span>
+            <button class="copy-btn" data-copy="import { PrismaClient } from '@prisma/client'\nimport { PrismaNeonHTTP } from '@prisma/adapter-neon'\nimport { Pool } from '@neondatabase/serverless'\n\nconst pool = new Pool({ connectionString: process.env.DATABASE_URL })\nconst adapter = new PrismaNeonHTTP(pool)\nconst prisma = new PrismaClient({ adapter })\n\nexport default prisma">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span style="color:var(--indigo)">import</span> { PrismaClient } <span style="color:var(--indigo)">from</span> <span style="color:#E4E4E7">'@prisma/client'</span>
+<span style="color:var(--indigo)">import</span> { PrismaNeonHTTP } <span style="color:var(--indigo)">from</span> <span style="color:#E4E4E7">'@prisma/adapter-neon'</span>
+<span style="color:var(--indigo)">import</span> { Pool } <span style="color:var(--indigo)">from</span> <span style="color:#E4E4E7">'@neondatabase/serverless'</span>
+
+<span style="color:var(--indigo)">const</span> pool = <span style="color:var(--indigo)">new</span> Pool({ connectionString: process.env.DATABASE_URL })
+<span style="color:var(--indigo)">const</span> adapter = <span style="color:var(--indigo)">new</span> PrismaNeonHTTP(pool)
+<span style="color:var(--indigo)">const</span> prisma = <span style="color:var(--indigo)">new</span> PrismaClient({ adapter })
+
+<span style="color:var(--indigo)">export default</span> prisma</pre>
+          </div>
+        </div>
+
+        <p>The <code>@prisma/adapter-neon</code> package ensures queries work over HTTP with no persistent connections — critical for serverless environments.</p>
+
+        <h3>Connection pooling</h3>
+        <ul>
+          <li><strong>DATABASE_URL</strong>: Use the pooled connection string (hostname includes <code>-pooler</code>). Routes through Neon's connection pooler to prevent exhaustion on concurrent serverless invocations.</li>
+          <li><strong>DIRECT_URL</strong>: Use the direct connection string. Prisma CLI needs this for <code>migrate</code>, <code>db push</code>, and <code>studio</code> — operations that don't work through the pooler.</li>
+        </ul>
+
+        <h3>Full reference</h3>
+        <ul>
+          <li><a href="https://prisma.io/docs" target="_blank">Prisma Documentation</a></li>
+          <li><a href="https://neon.com/docs/guides/prisma" target="_blank">Neon Prisma Guide</a></li>
+        </ul>
+
+        <hr>
+
+        <p>Next: <a href="#ui" class="page-link" data-page="ui">UI with shadcn/ui + Tailwind →</a></p>
+      </div>
+    </div>
+
+    <!-- UI (shadcn/ui + Tailwind) -->
+    <div id="page-ui" class="content-page">
+      <div class="prose">
+        <div class="page-eyebrow"><span class="dot"></span> UI (shadcn/ui + Tailwind)</div>
+        <h2>UI (shadcn/ui + Tailwind)</h2>
+        <p>The starter uses <strong>shadcn/ui</strong> for copy-in components and <strong>Tailwind CSS</strong> for styling. Both are pre-configured and ready to use.</p>
+
+        <h3>Adding components</h3>
+        <p>shadcn/ui components are copied into your project — not installed as a dependency. Add a new component with the CLI:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">terminal</span>
+            <button class="copy-btn" data-copy="npx shadcn@latest add button card dialog">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span class="prompt">$</span> npx shadcn@latest add button card dialog</pre>
+          </div>
+        </div>
+
+        <p>Components land in <code>src/components/ui/</code>. You own the code — customize freely.</p>
+
+        <h3>Configuration</h3>
+        <ul>
+          <li><strong>Tailwind config</strong>: <code>tailwind.config.ts</code> — theme tokens, CSS variable mappings, and content paths</li>
+          <li><strong>Global CSS</strong>: <code>src/app/globals.css</code> — Tailwind directives and CSS variable definitions for light and dark mode</li>
+          <li><strong>Components</strong>: <code>src/components/ui/</code> — generated by the shadcn CLI</li>
+        </ul>
+
+        <h3>CSS variable mapping</h3>
+        <p>The design tokens from the landing page and this documentation site map to Tailwind utilities:</p>
+        <table>
+          <thead>
+            <tr><th>CSS Variable</th><th>Tailwind Usage</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>--graphite</code></td><td><code>bg-graphite</code>, <code>text-graphite</code></td><td><code>#18181B</code></td></tr>
+            <tr><td><code>--indigo</code></td><td><code>bg-indigo</code>, <code>text-indigo</code></td><td><code>#6D5EF5</code></td></tr>
+            <tr><td><code>--signal</code></td><td><code>bg-signal</code>, <code>text-signal</code></td><td><code>#3ECF8E</code></td></tr>
+            <tr><td><code>--slate</code></td><td><code>text-slate</code></td><td><code>#71717A</code></td></tr>
+            <tr><td><code>--warm-white</code></td><td><code>bg-warm-white</code></td><td><code>#FAFAFA</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Dark mode</h3>
+        <p>Dark mode is wired out of the box using Tailwind's <code>class</code> strategy. Toggle it by adding <code>dark</code> to the <code>&lt;html&gt;</code> element. CSS variables automatically switch values when <code>.dark</code> is present.</p>
+
+        <h3>Full reference</h3>
+        <ul>
+          <li><a href="https://ui.shadcn.com/docs" target="_blank">shadcn/ui Documentation</a></li>
+          <li><a href="https://tailwindcss.com/docs" target="_blank">Tailwind CSS Documentation</a></li>
+        </ul>
+
+        <hr>
+
+        <p>Next: <a href="#i18n" class="page-link" data-page="i18n">Internationalization →</a></p>
+      </div>
+    </div>
+
+    <!-- Internationalization -->
+    <div id="page-i18n" class="content-page">
+      <div class="prose">
+        <div class="page-eyebrow"><span class="dot"></span> Internationalization</div>
+        <h2>Internationalization (next-intl)</h2>
+        <p>The starter uses <strong>next-intl</strong> for internationalization — locale-based routing, translated UI, and a clean API for both Server and Client Components. A working Spanish locale is included as a demonstration.</p>
+
+        <h3>Install next-intl</h3>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">terminal</span>
+            <button class="copy-btn" data-copy="npm install next-intl">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span class="prompt">$</span> npm install next-intl</pre>
+          </div>
+        </div>
+
+        <h3>Route structure</h3>
+        <p>Routes are restructured under a top-level <code>[locale]</code> dynamic segment:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">src/</span>
+            <button class="copy-btn" data-copy="src/\n  app/\n    [locale]/\n      layout.tsx\n      page.tsx\n      dashboard/\n        page.tsx\n    layout.tsx">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre>app/
+  <span style="color:#E4E4E7">[locale]</span>/
+    layout.tsx   <span class="json-comment">// wraps with NextIntlClientProvider</span>
+    page.tsx
+    dashboard/
+      page.tsx
+  layout.tsx       <span class="json-comment">// root layout (metadata, fonts)</span></pre>
+          </div>
+        </div>
+
+        <p>The root <code>app/layout.tsx</code> handles metadata and fonts. The <code>[locale]/layout.tsx</code> wraps children in <code>NextIntlClientProvider</code> and sets the <code>lang</code> attribute.</p>
+
+        <h3>Middleware</h3>
+        <p>Add or update <code>middleware.ts</code> using next-intl's <code>createMiddleware</code> for locale detection and routing:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">src/middleware.ts</span>
+            <button class="copy-btn" data-copy="import createMiddleware from 'next-intl/middleware'\n\nexport default createMiddleware({\n  locales: ['en', 'es'],\n  defaultLocale: 'en'\n})\n\nexport const config = {\n  matcher: ['/((?!_next|static|favicon.ico).*)']\n}">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span style="color:var(--indigo)">import</span> createMiddleware <span style="color:var(--indigo)">from</span> <span style="color:#E4E4E7">'next-intl/middleware'</span>
+
+<span style="color:var(--indigo)">export default</span> createMiddleware({
+  locales: [<span style="color:#E4E4E7">'en'</span>, <span style="color:#E4E4E7">'es'</span>],
+  defaultLocale: <span style="color:#E4E4E7">'en'</span>
+})
+
+<span style="color:var(--indigo)">export const</span> config = {
+  matcher: [<span style="color:#E4E4E7">'/((?!_next|static|favicon.ico).*)'</span>]
+}</pre>
+          </div>
+        </div>
+
+        <h3>Translation files</h3>
+        <p>Create a <code>messages/</code> directory with one JSON file per locale. Two files are included as examples:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">messages/en.json</span>
+            <button class="copy-btn" data-copy="{ &quot;nav&quot;: { &quot;home&quot;: &quot;Home&quot;, &quot;docs&quot;: &quot;Docs&quot;, &quot;github&quot;: &quot;GitHub&quot; }, &quot;hero&quot;: { &quot;title&quot;: &quot;Build your SaaS, ship it fast&quot;, &quot;subtitle&quot;: &quot;Pre-wired and production-ready&quot;, &quot;cta&quot;: &quot;Start Building Free&quot; }, &quot;footer&quot;: { &quot;copyright&quot;: &quot;\u00a9 2026 boilerplate-saas \u00b7 MIT License&quot; } }">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span style="color:var(--indigo)">{</span>
+  <span style="color:var(--indigo)">&quot;nav&quot;</span>: {
+    <span style="color:var(--indigo)">&quot;home&quot;</span>: <span style="color:#E4E4E7">&quot;Home&quot;</span>,
+    <span style="color:var(--indigo)">&quot;docs&quot;</span>: <span style="color:#E4E4E7">&quot;Docs&quot;</span>,
+    <span style="color:var(--indigo)">&quot;github&quot;</span>: <span style="color:#E4E4E7">&quot;GitHub&quot;</span>
+  },
+  <span style="color:var(--indigo)">&quot;hero&quot;</span>: {
+    <span style="color:var(--indigo)">&quot;title&quot;</span>: <span style="color:#E4E4E7">&quot;Build your SaaS, ship it fast&quot;</span>,
+    <span style="color:var(--indigo)">&quot;subtitle&quot;</span>: <span style="color:#E4E4E7">&quot;Pre-wired and production-ready&quot;</span>,
+    <span style="color:var(--indigo)">&quot;cta&quot;</span>: <span style="color:#E4E4E7">&quot;Start Building Free&quot;</span>
+  },
+  <span style="color:var(--indigo)">&quot;footer&quot;</span>: {
+    <span style="color:var(--indigo)">&quot;copyright&quot;</span>: <span style="color:#E4E4E7">&quot;\u00a9 2026 boilerplate-saas \u00b7 MIT License&quot;</span>
+  }
+<span style="color:var(--indigo)">}</span></pre>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">messages/es.json</span>
+            <button class="copy-btn" data-copy="{ &quot;nav&quot;: { &quot;home&quot;: &quot;Inicio&quot;, &quot;docs&quot;: &quot;Documentaci\u00f3n&quot;, &quot;github&quot;: &quot;GitHub&quot; }, &quot;hero&quot;: { &quot;title&quot;: &quot;Construye tu SaaS, publ\u00edcalo r\u00e1pido&quot;, &quot;subtitle&quot;: &quot;Preconfigurado y listo para producci\u00f3n&quot;, &quot;cta&quot;: &quot;Empieza a construir gratis&quot; }, &quot;footer&quot;: { &quot;copyright&quot;: &quot;\u00a9 2026 boilerplate-saas \u00b7 Licencia MIT&quot; } }">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span style="color:var(--indigo)">{</span>
+  <span style="color:var(--indigo)">&quot;nav&quot;</span>: {
+    <span style="color:var(--indigo)">&quot;home&quot;</span>: <span style="color:#E4E4E7">&quot;Inicio&quot;</span>,
+    <span style="color:var(--indigo)">&quot;docs&quot;</span>: <span style="color:#E4E4E7">&quot;Documentaci\u00f3n&quot;</span>,
+    <span style="color:var(--indigo)">&quot;github&quot;</span>: <span style="color:#E4E4E7">&quot;GitHub&quot;</span>
+  },
+  <span style="color:var(--indigo)">&quot;hero&quot;</span>: {
+    <span style="color:var(--indigo)">&quot;title&quot;</span>: <span style="color:#E4E4E7">&quot;Construye tu SaaS, publ\u00edcalo r\u00e1pido&quot;</span>,
+    <span style="color:var(--indigo)">&quot;subtitle&quot;</span>: <span style="color:#E4E4E7">&quot;Preconfigurado y listo para producci\u00f3n&quot;</span>,
+    <span style="color:var(--indigo)">&quot;cta&quot;</span>: <span style="color:#E4E4E7">&quot;Empieza a construir gratis&quot;</span>
+  },
+  <span style="color:var(--indigo)">&quot;footer&quot;</span>: {
+    <span style="color:var(--indigo)">&quot;copyright&quot;</span>: <span style="color:#E4E4E7">&quot;\u00a9 2026 boilerplate-saas \u00b7 Licencia MIT&quot;</span>
+  }
+<span style="color:var(--indigo)">}</span></pre>
+          </div>
+        </div>
+
+        <h3>Server Components</h3>
+        <p>Use <code>getTranslations()</code> from <code>next-intl/server</code> in your Server Components:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">src/app/[locale]/page.tsx</span>
+            <button class="copy-btn" data-copy="import { getTranslations } from 'next-intl/server'\n\nexport default async function HomePage() {\n  const t = await getTranslations('hero')\n\n  return (\n    <div>\n      <h1>{t('title')}</h1>\n      <p>{t('subtitle')}</p>\n    </div>\n  )\n}">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span style="color:var(--indigo)">import</span> { getTranslations } <span style="color:var(--indigo)">from</span> <span style="color:#E4E4E7">'next-intl/server'</span>
+
+<span style="color:var(--indigo)">export default async function</span> HomePage() {
+  <span style="color:var(--indigo)">const</span> t = <span style="color:var(--indigo)">await</span> getTranslations(<span style="color:#E4E4E7">'hero'</span>)
+
+  <span style="color:var(--indigo)">return</span> (
+    <span style="color:var(--slate-light)">&lt;</span>div<span style="color:var(--slate-light)">&gt;</span>
+      <span style="color:var(--slate-light)">&lt;</span>h1<span style="color:var(--slate-light)">&gt;</span>{t(<span style="color:#E4E4E7">'title'</span>)}<span style="color:var(--slate-light)">&lt;/</span>h1<span style="color:var(--slate-light)">&gt;</span>
+      <span style="color:var(--slate-light)">&lt;</span>p<span style="color:var(--slate-light)">&gt;</span>{t(<span style="color:#E4E4E7">'subtitle'</span>)}<span style="color:var(--slate-light)">&lt;/</span>p<span style="color:var(--slate-light)">&gt;</span>
+    <span style="color:var(--slate-light)">&lt;/</span>div<span style="color:var(--slate-light)">&gt;</span>
+  )
+}</pre>
+          </div>
+        </div>
+
+        <h3>Client Components</h3>
+        <p>Use <code>useTranslations()</code> from <code>next-intl</code> in your Client Components:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">src/components/nav.tsx</span>
+            <button class="copy-btn" data-copy="'use client'\nimport { useTranslations } from 'next-intl'\n\nexport default function Nav() {\n  const t = useTranslations('nav')\n\n  return (\n    <nav>\n      <a href=\"/\">{t('home')}</a>\n      <a href=\"/docs\">{t('docs')}</a>\n      <a href=\"https://github.com\">{t('github')}</a>\n    </nav>\n  )\n}">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span style="color:#E4E4E7">'use client'</span>
+<span style="color:var(--indigo)">import</span> { useTranslations } <span style="color:var(--indigo)">from</span> <span style="color:#E4E4E7">'next-intl'</span>
+
+<span style="color:var(--indigo)">export default function</span> Nav() {
+  <span style="color:var(--indigo)">const</span> t = useTranslations(<span style="color:#E4E4E7">'nav'</span>)
+
+  <span style="color:var(--indigo)">return</span> (
+    <span style="color:var(--slate-light)">&lt;</span>nav<span style="color:var(--slate-light)">&gt;</span>
+      <span style="color:var(--slate-light)">&lt;</span>a href=<span style="color:#E4E4E7">&quot;/&quot;</span><span style="color:var(--slate-light)">&gt;</span>{t(<span style="color:#E4E4E7">'home'</span>)}<span style="color:var(--slate-light)">&lt;/</span>a<span style="color:var(--slate-light)">&gt;</span>
+      <span style="color:var(--slate-light)">&lt;</span>a href=<span style="color:#E4E4E7">&quot;/docs&quot;</span><span style="color:var(--slate-light)">&gt;</span>{t(<span style="color:#E4E4E7">'docs'</span>)}<span style="color:var(--slate-light)">&lt;/</span>a<span style="color:var(--slate-light)">&gt;</span>
+      <span style="color:var(--slate-light)">&lt;</span>a href=<span style="color:#E4E4E7">&quot;https://github.com&quot;</span><span style="color:var(--slate-light)">&gt;</span>{t(<span style="color:#E4E4E7">'github'</span>)}<span style="color:var(--slate-light)">&lt;/</span>a<span style="color:var(--slate-light)">&gt;</span>
+    <span style="color:var(--slate-light)">&lt;/</span>nav<span style="color:var(--slate-light)">&gt;</span>
+  )
+}</pre>
+          </div>
+        </div>
+
+        <h3>Locale switcher</h3>
+        <p>Add a locale switcher to the navigation so users can switch languages:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">src/components/locale-switcher.tsx</span>
+            <button class="copy-btn" data-copy="'use client'\nimport { useLocale } from 'next-intl'\nimport { usePathname, useRouter } from 'next/navigation'\n\nexport default function LocaleSwitcher() {\n  const locale = useLocale()\n  const pathname = usePathname()\n  const router = useRouter()\n\n  const switchLocale = (nextLocale: string) => {\n    router.replace(`/${nextLocale}${pathname}`)\n  }\n\n  return (\n    <select\n      value={locale}\n      onChange={(e) => switchLocale(e.target.value)}\n    >\n      <option value=\"en\">EN</option>\n      <option value=\"es\">ES</option>\n    </select>\n  )\n}">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span style="color:#E4E4E7">'use client'</span>
+<span style="color:var(--indigo)">import</span> { useLocale } <span style="color:var(--indigo)">from</span> <span style="color:#E4E4E7">'next-intl'</span>
+<span style="color:var(--indigo)">import</span> { usePathname, useRouter } <span style="color:var(--indigo)">from</span> <span style="color:#E4E4E7">'next/navigation'</span>
+
+<span style="color:var(--indigo)">export default function</span> LocaleSwitcher() {
+  <span style="color:var(--indigo)">const</span> locale = useLocale()
+  <span style="color:var(--indigo)">const</span> pathname = usePathname()
+  <span style="color:var(--indigo)">const</span> router = useRouter()
+
+  <span style="color:var(--indigo)">const</span> switchLocale = (nextLocale: string) => {
+    router.replace(<span style="color:#E4E4E7">`/</span><span style="color:var(--indigo)">${</span>nextLocale<span style="color:var(--indigo)">}${</span>pathname<span style="color:var(--indigo)">}</span><span style="color:#E4E4E7">`</span>)
+  }
+
+  <span style="color:var(--indigo)">return</span> (
+    <span style="color:var(--slate-light)">&lt;</span>select
+      value={locale}
+      onChange={<span style="color:var(--slate-light)">(</span>e<span style="color:var(--slate-light)">)</span> <span style="color:var(--slate-light)">=&gt;</span> switchLocale(e.target.value)}
+    <span style="color:var(--slate-light)">&gt;</span>
+      <span style="color:var(--slate-light)">&lt;</span>option value=<span style="color:#E4E4E7">&quot;en&quot;</span><span style="color:var(--slate-light)">&gt;</span>EN<span style="color:var(--slate-light)">&lt;/</span>option<span style="color:var(--slate-light)">&gt;</span>
+      <span style="color:var(--slate-light)">&lt;</span>option value=<span style="color:#E4E4E7">&quot;es&quot;</span><span style="color:var(--slate-light)">&gt;</span>ES<span style="color:var(--slate-light)">&lt;/</span>option<span style="color:var(--slate-light)">&gt;</span>
+    <span style="color:var(--slate-light)">&lt;/</span>select<span style="color:var(--slate-light)">&gt;</span>
+  )
+}</pre>
+          </div>
+        </div>
+
+        <h3>Static generation</h3>
+        <p>Add <code>generateStaticParams</code> to your <code>[locale]/layout.tsx</code> so pages stay statically rendered where possible:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-label">src/app/[locale]/layout.tsx</span>
+            <button class="copy-btn" data-copy="export function generateStaticParams() {\n  return [{ locale: 'en' }, { locale: 'es' }]\n}">Copy</button>
+          </div>
+          <div class="code-block-body">
+<pre><span style="color:var(--indigo)">export function</span> generateStaticParams() {
+  <span style="color:var(--indigo)">return</span> [{ locale: <span style="color:#E4E4E7">'en'</span> }, { locale: <span style="color:#E4E4E7">'es'</span> }]
+}</pre>
+          </div>
+        </div>
+
+        <h3>Adding a new locale</h3>
+        <p>To add another language:</p>
+        <ol>
+          <li>Add the locale code to the <code>locales</code> array in <code>middleware.ts</code></li>
+          <li>Create a new file in <code>messages/</code> (e.g., <code>fr.json</code>) with all the same keys translated</li>
+          <li>Add the locale to <code>generateStaticParams()</code></li>
+        </ol>
+
+        <h3>Full reference</h3>
+        <ul>
+          <li><a href="https://next-intl.dev/docs" target="_blank">next-intl Documentation</a></li>
+        </ul>
+
+        <hr>
+
+        <p>Next: <a href="#deployment" class="page-link" data-page="deployment">Deployment →</a></p>
+      </div>
+    </div>
+
+    <!-- Deployment -->
+    <div id="page-deployment" class="content-page">
+      <div class="prose">
+        <div class="page-eyebrow"><span class="dot"></span> Deployment</div>
+        <h2>Deployment</h2>
+        <p>The starter is optimized for <strong>Vercel</strong> but works on any platform that supports Next.js.</p>
+
+        <h3>Deploy to Vercel</h3>
+        <ol>
+          <li>Push your repository to GitHub</li>
+          <li>Go to <a href="https://vercel.com" target="_blank">vercel.com</a> and click <strong>Add New → Project</strong></li>
+          <li>Import your repository</li>
+          <li>Add the required environment variables (see checklist below)</li>
+          <li>Click <strong>Deploy</strong></li>
+        </ol>
+
+        <p>The default build settings work — no need to change the build command or output directory. Migrations run automatically on build via <code>prisma migrate deploy</code> in the build script.</p>
+
+        <h3>Environment checklist</h3>
+        <p>Set these variables in the Vercel dashboard <strong>before</strong> the first deploy:</p>
+        <table>
+          <thead>
+            <tr><th>Variable</th><th>Required</th><th>Where to find it</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY</td><td>Yes</td><td>Clerk Dashboard → API Keys</td></tr>
+            <tr><td>CLERK_SECRET_KEY</td><td>Yes</td><td>Clerk Dashboard → API Keys</td></tr>
+            <tr><td>DATABASE_URL</td><td>Yes</td><td>Neon → Connection Details (pooled)</td></tr>
+            <tr><td>DIRECT_URL</td><td>Yes</td><td>Neon → Connection Details (direct)</td></tr>
+            <tr><td>STRIPE_SECRET_KEY</td><td>For payments</td><td>Stripe Dashboard</td></tr>
+            <tr><td>STRIPE_WEBHOOK_SECRET</td><td>For payments</td><td>Stripe CLI or Dashboard</td></tr>
+            <tr><td>RESEND_API_KEY</td><td>For email</td><td>Resend Dashboard</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Not on Vercel?</h3>
+        <p>The build command is standard Next.js — deploy on Netlify, Railway, Fly.io, or your own server. Set the same environment variables and ensure Node.js &gt;= 20.</p>
+
+        <hr>
+
+        <p>Next: <a href="#faq" class="page-link" data-page="faq">FAQ / Troubleshooting →</a></p>
+      </div>
+    </div>
+
+    <!-- FAQ / Troubleshooting -->
+    <div id="page-faq" class="content-page">
+      <div class="prose">
+        <div class="page-eyebrow"><span class="dot"></span> FAQ &amp; Troubleshooting</div>
+        <h2>FAQ / Troubleshooting</h2>
+        <p>Common issues and questions from developers setting up the starter for the first time.</p>
+
+        <ul class="faq-list" id="faqList">
+          <li class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Neon cold-start connection timeout</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer-inner">
+              The first connection to a Neon database after it's been idle can take a few seconds. Add <code>connect_timeout=10</code> to your <code>DATABASE_URL</code>:
+              <br><br>
+              <code>DATABASE_URL="postgresql://user:pass@ep-example-pooler.us-east-1.aws.neon.tech/neondb?connect_timeout=10"</code>
+            </div></div>
+          </li>
+          <li class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Missing CLERK_SECRET_KEY error on first deploy</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer-inner">
+              Clerk uses different keys for development and production instances. When you deploy, create a new Clerk application or switch your existing one to production mode. The keys in your <code>.env.local</code> (development) won't work in production — update them in your Vercel dashboard environment variables.
+            </div></div>
+          </li>
+          <li class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Prisma migrations fail: "Database URL is not set"</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer-inner">
+              Prisma CLI needs <code>DIRECT_URL</code>, not the pooled <code>DATABASE_URL</code>. The CLI ignores the connection pooler and connects directly. Make sure <code>DIRECT_URL</code> is set in your <code>.env</code> file.
+            </div></div>
+          </li>
+          <li class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>"This website is not configured" from Clerk</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer-inner">
+              Your app's domain isn't added to your Clerk application's allowed origins. In the Clerk Dashboard, go to your application settings and add your deployment URL (e.g., <code>https://my-app.vercel.app</code>) to the allowed origins list. For local development, <code>http://localhost:3000</code> is added by default.
+            </div></div>
+          </li>
+          <li class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>shadcn/ui components not rendering with correct styles</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer-inner">
+              Make sure <code>tailwind.config.ts</code> includes the correct content paths:
+              <br><br>
+              <code>content: ['./src/**/*.{ts,tsx}']</code>
+              <br><br>
+              If components are in a different directory, add that path as well.
+            </div></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Mini-TOC -->
+  <aside class="toc" id="toc">
+    <div class="toc-title">On this page</div>
+    <ul class="toc-list" id="tocList"></ul>
+  </aside>
+
+</div>
+
+<script>
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Page navigation
+const pages = document.querySelectorAll('.content-page');
+const sidebarLinks = document.querySelectorAll('.sidebar-link');
+const pageLinks = document.querySelectorAll('.page-link');
+
+function showPage(pageId) {
+  pages.forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + pageId);
+  if (target) target.classList.add('active');
+
+  sidebarLinks.forEach(l => {
+    l.classList.toggle('active', l.dataset.page === pageId);
+  });
+
+  window.location.hash = pageId;
+  generateTOC();
+  closeSidebar();
+}
+
+sidebarLinks.forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    showPage(link.dataset.page);
+  });
+});
+
+pageLinks.forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    showPage(link.dataset.page);
+  });
+});
+
+window.addEventListener('hashchange', () => {
+  const id = window.location.hash.replace('#', '') || 'installation';
+  showPage(id);
+});
+
+// Generate mini-TOC
+function generateTOC() {
+  const tocList = document.getElementById('tocList');
+  const activePage = document.querySelector('.content-page.active');
+  if (!activePage) return;
+
+  const headings = activePage.querySelectorAll('h3');
+  tocList.innerHTML = '';
+
+  headings.forEach(h => {
+    if (!h.id) {
+      h.id = 'heading-' + Math.random().toString(36).slice(2, 8);
+    }
+    const li = document.createElement('li');
+    li.className = 'toc-item';
+    const a = document.createElement('a');
+    a.className = 'toc-link';
+    a.href = '#' + h.id;
+    a.textContent = h.textContent;
+    li.appendChild(a);
+    tocList.appendChild(li);
+  });
+}
+
+// Scroll spy for TOC
+function updateTOCScroll() {
+  const activePage = document.querySelector('.content-page.active');
+  if (!activePage) return;
+  const headings = activePage.querySelectorAll('h3');
+  const tocLinks = document.querySelectorAll('.toc-link');
+  if (!headings.length || !tocLinks.length) return;
+
+  let activeIndex = -1;
+  const scrollPos = window.scrollY + 120;
+
+  headings.forEach((h, i) => {
+    const rect = h.getBoundingClientRect();
+    const offset = rect.top + window.scrollY;
+    if (scrollPos >= offset) {
+      activeIndex = i;
+    }
+  });
+
+  tocLinks.forEach((link, i) => {
+    link.classList.toggle('active', i === activeIndex);
+  });
+}
+
+window.addEventListener('scroll', updateTOCScroll, { passive: true });
+
+// TOC link click — scroll to heading, don't trigger hashchange
+document.getElementById('tocList').addEventListener('click', (e) => {
+  const link = e.target.closest('.toc-link');
+  if (!link) return;
+  e.preventDefault();
+  const id = link.getAttribute('href').slice(1);
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+});
+
+// Copy to clipboard
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const text = btn.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(text);
+      const orig = btn.textContent;
+      btn.textContent = '✓ Copied';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove('copied');
+      }, 1500);
+    } catch {
+      btn.textContent = 'Failed';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+    }
+  });
+});
+
+// Search
+const searchInput = document.getElementById('searchInput');
+const searchEmpty = document.getElementById('searchEmpty');
+
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.toLowerCase().trim();
+  let anyVisible = false;
+
+  sidebarLinks.forEach(link => {
+    if (!q) {
+      link.style.display = '';
+      anyVisible = true;
+    } else {
+      const match = link.textContent.toLowerCase().includes(q);
+      link.style.display = match ? '' : 'none';
+      if (match) anyVisible = true;
+    }
+  });
+
+  const groups = document.querySelectorAll('.sidebar-group');
+  groups.forEach(g => {
+    const links = g.querySelectorAll('.sidebar-link');
+    const hasVisible = Array.from(links).some(l => l.style.display !== 'none');
+    g.style.display = (!q || hasVisible) ? '' : 'none';
+  });
+
+  searchEmpty.classList.toggle('visible', !anyVisible && !!q);
+});
+
+// Sidebar toggle (mobile)
+const sidebar = document.getElementById('sidebar');
+const sidebarToggle = document.getElementById('sidebarToggle');
+const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+function openSidebar() {
+  sidebar.classList.add('open');
+  sidebarOverlay.classList.add('visible');
+}
+
+function closeSidebar() {
+  sidebar.classList.remove('open');
+  sidebarOverlay.classList.remove('visible');
+}
+
+sidebarToggle.addEventListener('click', () => {
+  if (sidebar.classList.contains('open')) {
+    closeSidebar();
+  } else {
+    openSidebar();
+  }
+});
+
+sidebarOverlay.addEventListener('click', closeSidebar);
+
+// FAQ accordion
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      i.querySelector('.faq-toggle').textContent = '+';
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+      btn.querySelector('.faq-toggle').textContent = '−';
+    }
+  });
+});
+
+// Init: show page from hash or default
+(function init() {
+  const id = window.location.hash.replace('#', '') || 'installation';
+  showPage(id);
+})();
+</script>
+</body>
+</html>
